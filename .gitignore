@@ -1,0 +1,24 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Frontend (Angular)
+front/node_modules/
+front/dist/
+front/.angular/
+front/coverage/
+front/npm-debug.log*
+
+# Backend (Spring Boot / Maven)
+back/target/
+back/*.log
+back/.mvn/wrapper/maven-wrapper.jar
+
+# Docker
+*.env
+compose.override.yaml
+
+# Sistema
+.DS_Store
+Thumbs.db
