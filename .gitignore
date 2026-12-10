@@ -22,3 +22,6 @@ compose.override.yaml
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Python (skills del kit)
+__pycache__/

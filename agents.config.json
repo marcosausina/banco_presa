@@ -1,3 +1,6 @@
 {
-  "wiki": "agents_wiki"
+    "repositorio": "github",
+    "ramaPrincipalDesarrollo": "main",
+    "wiki": "agents_wiki",
+    "planes": "agents_plans"
 }

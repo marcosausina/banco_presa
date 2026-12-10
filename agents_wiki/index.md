@@ -1,10 +1,8 @@
 # Wiki de Banco Mislata
 
 Banca online para particulares y empresas: cuentas, tarjetas y transferencias; cobros con tarjeta a través de VISA y transferencias entre bancos por RabbitMQ.
-Front en Angular (`front/`), API REST en Spring Boot (`back/`), MariaDB y RabbitMQ.
-Esta wiki cuenta qué hace la aplicación, cómo está construida y por qué.
-
-- [Cómo funciona esta wiki](wiki.md) — Carpetas, nombres reservados y formato de cada fichero de la wiki
+El proyecto tiene dos partes: el back, en Java + Spring Boot como monolito modular con MariaDB y Flyway, y el front, en Angular con Angular Material y SASS. Todo se despliega con Docker Compose, con nginx por delante.
+Esta wiki cuenta qué hace la aplicación, cómo está construida y por qué. Es la referencia tanto para quien programa como para los agentes que trabajen en el proyecto.
 
 ## Dominio
 
@@ -26,23 +24,27 @@ Esta wiki cuenta qué hace la aplicación, cómo está construida y por qué.
 
 ## Común
 
+- [Arquitectura](comun/arquitectura.md) — Visión general de la arquitectura, las dos partes del sistema y cómo se comunican.
 - [Decisiones comunes](comun/ADR.md) — Decisiones que afectan a todo el proyecto
-- [Arquitectura](comun/arquitectura.md) — Las piezas de la aplicación y cómo se comunican
 - [API](comun/api.md) — El contrato REST entre front y back: JWT, API key y errores
 - [Compilar y arrancar](comun/compilar-y-arrancar.md) — Cómo construir y levantar la aplicación en local
 - [Despliegue](comun/despliegue.md) — Cómo se despliega en el servidor del instituto
 - [Tests](comun/e2e.md) — Los tests: unitarios, de arquitectura, de API y E2E
 - [Git](comun/git.md) — Cómo trabajamos con git: ramas, commits e issues
 
-## Front
-
-- [Decisiones del front](front/ADR.md) — Decisiones del frontend
-- [Arquitectura del front](front/arquitectura.md) — Cómo está organizado el frontend en Angular
-- [Pantallas](front/pantallas.md) — Las pantallas de la banca online y del panel, con su navegación
-
 ## Back
 
-- [Decisiones del back](back/ADR.md) — Decisiones del backend
-- [Arquitectura del back](back/arquitectura.md) — Cómo está organizado el backend en Spring Boot
+- [Arquitectura del back](back/arquitectura.md) — Monolito modular, módulos de negocio con API pública e internal, capas, dos flujos de entrada y verificación con Spring Modulith y ArchUnit.
+- [Decisiones del back](back/ADR.md) — Decisiones de la arquitectura del back y por qué.
+- [Glosario del back](back/glosario.md) — Las palabras propias del back y qué significan.
 - [Seguridad](back/seguridad.md) — Login con JWT, bloqueo por intentos y API key
 - [Datos](back/datos.md) — Las tablas de MariaDB y su esquema con Flyway
+
+## Front
+
+- [Arquitectura del front](front/arquitectura.md) — Estructura de carpetas del front en Angular, con api, core, shared y features, rutas y reglas de importación.
+- [Decisiones del front](front/ADR.md) — Decisiones de la arquitectura del front y por qué.
+- [Glosario del front](front/glosario.md) — Las palabras propias del front y qué significan.
+- [Los diálogos](front/dialogos.md) — Cómo se crean y se abren los diálogos, con el marco mlt-dialogo, los servicios con ConfiguracionDialogo y dónde va cada fichero.
+- [El sistema de diseño](front/sistema-diseno/TEMA.md) — El sistema de diseño propio, con las carpetas de SASS, BEM, tokens, globales, layouts y la personalización de Angular Material.
+- [Pantallas](front/pantallas.md) — Las pantallas de la banca online y del panel, con su navegación
