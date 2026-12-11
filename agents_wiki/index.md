@@ -26,6 +26,7 @@ Esta wiki cuenta qué hace la aplicación, cómo está construida y por qué. Es
 
 - [Arquitectura](comun/arquitectura.md) — Visión general de la arquitectura, las dos partes del sistema y cómo se comunican.
 - [Decisiones comunes](comun/ADR.md) — Decisiones que afectan a todo el proyecto
+- [Colaboración](comun/colaboracion.md) — Cómo nos repartimos el trabajo Marcos y Pablo y las reglas para trabajar los dos con agentes
 - [API](comun/api.md) — El contrato REST entre front y back: JWT, API key y errores
 - [Compilar y arrancar](comun/compilar-y-arrancar.md) — Cómo construir y levantar la aplicación en local
 - [Despliegue](comun/despliegue.md) — Cómo se despliega en el servidor del instituto
