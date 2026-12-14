@@ -10,7 +10,7 @@ El equipo somos Marcos y Pablo. Trabajamos **en paralelo por issues**: cada uno,
 
 - Cada uno abre su sesión de agente, coge un issue libre del orden y trabaja en su rama y su worktree.
 - **Solo van en paralelo los issues que no dependen uno del otro.** Si uno necesita lo que sale del otro, espera o ayuda.
-- Cada issue se hace **entero**: su API, sus pantallas y sus tests. Nada de dividir por capas entre personas.
+- Cada issue se hace **entero**: su API, sus pantallas y sus tests. Nada de dividir por capas entre personas. (Excepción: el primer corte va **sin tests** — lo que toca ahora es asentar la arquitectura; los tests llegan después, en el #10.)
 - **El cambio de capa**: dentro de un corte, quien monta el esqueleto del back luego pasa a issues del front, y quien monta el del front pasa al back. Así, en cada corte, los dos hemos tocado las dos capas.
 - Con dos empujando a `develop`: antes de empezar, `git pull`; al cerrar un issue, squash a `develop` y push. Si el push falla, fetch y rebase sobre `develop`.
 - Los **ficheros compartidos** (`compose.yaml`, el contrato OpenAPI, `app.routes.ts`) solo los toca el issue que le toca, avisando en el otro issue si afectan.
@@ -25,8 +25,9 @@ Un corte vertical de cuentas y movimientos — listado de cuentas, detalle de cu
 | 1. Juntos | #2 · El contrato OpenAPI | #2 · El contrato OpenAPI |
 | 2. Paralelo | #3 · Esqueleto del **back** (Spring Boot, Compose, MariaDB) | #6 · Esqueleto del **front** (Angular, Material, sistema de diseño) |
 | 3. Paralelo, capa cambiada | #7 · Listado → #8 · Detalle de cuenta → #9 · Detalle del movimiento (**front**, contra el contrato, con datos simulados hasta que la API esté) | #4 · Esquema Flyway + datos → #5 · API (**back**) |
-| 4. Juntos | #10 · Tests (cada uno en lo que hizo, el otro lo revisa) | #10 · Tests (cada uno en lo que hizo, el otro lo revisa) |
-| 5. Juntos | #11 · Despliegue en el servidor del instituto | #11 · Despliegue en el servidor del instituto |
+| 4. Juntos | #11 · Despliegue en el servidor del instituto | #11 · Despliegue en el servidor del instituto |
+
+Este corte va **sin tests**: para el 22 lo que se busca es la arquitectura clara y el front funcionando; los tests entran en el corte siguiente (el #10 queda en el backlog).
 
 Al terminar el corte: Pablo ha hecho back y front, y Marcos también. Las dependencias no se rompen porque el momento 3 empieza cuando los dos esqueletos (#3 y #6) están ya en `develop`: Marcos recoge el #4 sobre el #3 que hizo Pablo, y Pablo recoge el #7 sobre el #6 que hizo Marcos.
 
