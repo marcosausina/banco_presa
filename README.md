@@ -34,8 +34,7 @@ La entrada es [`agents_wiki/index.md`](agents_wiki/index.md). La base técnica d
 - [x] Wiki inicial (dominio del banco + arquitectura del kit del profesor)
 - [x] Skills y arnés de agentes
 - [ ] Breadboards / wireframes
-- [ ] API OpenAPI
-- [ ] Backend Spring Boot
+- [ ] Backend Spring Boot con su API
 - [ ] Frontend Angular
 - [ ] Tests
 - [ ] Despliegue
