@@ -1,0 +1,8 @@
+// La tipografía de la app. Las fuentes se cargan en index.html (Roboto y los iconos de
+// Material); aquí se aplica lo que de ellas usa toda la app.
+body {
+  font-family: var(--mlt-sys-font-default);
+  font-size: var(--mlt-sys-font-size-4);
+  color: var(--mlt-sys-color-gris-1);
+  background-color: var(--mlt-sys-color-blanco-9);
+}

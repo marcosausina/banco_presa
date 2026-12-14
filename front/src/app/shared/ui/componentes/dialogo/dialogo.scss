@@ -1,0 +1,23 @@
+// El aspecto del marco del diálogo, escrito con los tokens del sistema de diseño. El
+// contenedor de la ventana lo personaliza s02_vendor/material/_dialog.scss.
+.c-dialogo {
+  display: block;
+
+  &__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mlt-sys-margin-3);
+  }
+
+  &__titulo {
+    margin: 0;
+    font-size: var(--mlt-sys-font-size-8);
+    font-weight: 500;
+    color: var(--mlt-sys-color-gris-1);
+  }
+
+  &__contenido {
+    padding-top: var(--mlt-sys-padding-4);
+  }
+}

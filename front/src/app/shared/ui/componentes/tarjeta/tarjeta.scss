@@ -1,0 +1,25 @@
+:host {
+  display: block;
+}
+
+.tarjeta__cabecera {
+  display: flex;
+  align-items: center;
+  gap: var(--mlt-sys-margin-2);
+}
+
+.tarjeta__icono {
+  color: var(--mlt-sys-color-principal-5);
+}
+
+.tarjeta__titulo {
+  flex: 1;
+  margin: 0;
+  font-size: var(--mlt-sys-font-size-6);
+  font-weight: 500;
+  color: var(--mlt-sys-color-gris-1);
+}
+
+.tarjeta__contenido {
+  padding-top: var(--mlt-sys-padding-3);
+}

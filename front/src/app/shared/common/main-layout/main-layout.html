@@ -1,0 +1,18 @@
+<mat-sidenav-container class="marco">
+  <mat-sidenav
+    class="marco__menu"
+    [mode]="fijo() ? 'side' : 'over'"
+    [opened]="abierto()"
+    (opened)="abierto.set(true)"
+    (closed)="abierto.set(false)"
+  >
+    <mlt-menu-lateral />
+  </mat-sidenav>
+  <mat-sidenav-content class="marco__cuerpo">
+    <mlt-cabecera [fijo]="fijo()" (menuPulsado)="abierto.set(!abierto())" />
+    <main class="marco__contenido">
+      <router-outlet />
+    </main>
+    <mlt-pie />
+  </mat-sidenav-content>
+</mat-sidenav-container>

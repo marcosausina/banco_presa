@@ -1,0 +1,13 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.card-overrides(
+    (
+      elevated-container-color: var(--mlt-sys-color-blanco-9),
+      elevated-container-shape: var(--mlt-sys-border-radius-4),
+      outlined-container-color: var(--mlt-sys-color-blanco-9),
+      outlined-outline-color: var(--mlt-sys-color-gris-8),
+      outlined-container-shape: var(--mlt-sys-border-radius-4),
+    )
+  );
+}

@@ -1,0 +1,36 @@
+.mensajes {
+  display: flex;
+  align-items: center;
+  gap: var(--mlt-sys-margin-2);
+  padding: var(--mlt-sys-padding-3);
+  border-radius: var(--mlt-sys-border-radius-3);
+  border-width: var(--mlt-sys-width-1);
+  border-style: solid;
+
+  &--error {
+    border-color: var(--mlt-sys-color-peligroso-6);
+    background-color: var(--mlt-sys-color-peligroso-9);
+    color: var(--mlt-sys-color-peligroso-2);
+  }
+
+  &--aviso {
+    border-color: var(--mlt-sys-color-amarillo-6);
+    background-color: var(--mlt-sys-color-amarillo-9);
+    color: var(--mlt-sys-color-amarillo-2);
+  }
+
+  &--info {
+    border-color: var(--mlt-sys-color-principal-6);
+    background-color: var(--mlt-sys-color-principal-9);
+    color: var(--mlt-sys-color-principal-2);
+  }
+}
+
+.mensajes__icono {
+  flex-shrink: 0;
+}
+
+.mensajes__lista {
+  margin: 0;
+  padding-left: var(--mlt-sys-margin-3);
+}

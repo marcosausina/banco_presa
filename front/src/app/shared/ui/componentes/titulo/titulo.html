@@ -1,0 +1,9 @@
+<h2 class="titulo__texto" [class]="'titulo__texto--' + tamanyo()">
+  @if (icono(); as icono) {
+    <mat-icon>{{ icono }}</mat-icon>
+  }
+  {{ titulo() }}
+</h2>
+@if (descripcion(); as descripcion) {
+  <p class="titulo__descripcion">{{ descripcion }}</p>
+}

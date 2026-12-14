@@ -1,0 +1,39 @@
+:host {
+  display: block;
+  margin-bottom: var(--mlt-sys-margin-4);
+}
+
+.titulo__texto {
+  display: flex;
+  align-items: center;
+  gap: var(--mlt-sys-margin-2);
+  margin: 0;
+  font-weight: 500;
+  color: var(--mlt-sys-color-gris-1);
+
+  &--s {
+    font-size: var(--mlt-sys-font-size-6);
+  }
+
+  &--m {
+    font-size: var(--mlt-sys-font-size-8);
+  }
+
+  &--l {
+    font-size: var(--mlt-sys-font-size-10);
+  }
+
+  &--xl {
+    font-size: var(--mlt-sys-font-size-11);
+  }
+
+  mat-icon {
+    color: var(--mlt-sys-color-principal-5);
+  }
+}
+
+.titulo__descripcion {
+  margin: var(--mlt-sys-margin-1) 0 0;
+  color: var(--mlt-sys-color-gris-5);
+  font-size: var(--mlt-sys-font-size-4);
+}

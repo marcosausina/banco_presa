@@ -1,0 +1,72 @@
+// El botón del sistema de diseño, con los tokens de diseño, el estado privado y los
+// modificadores de función e importancia, tal como se ve en los tokens del sistema.
+:host {
+  /* Tokens de diseño: decisiones del diseñador, un valor cada uno */
+  --boton-color-normal: var(--mlt-sys-color-principal-5);
+  --boton-color-alternativa: var(--mlt-sys-color-alternativo-5);
+  --boton-color-peligrosa: var(--mlt-sys-color-peligroso-5);
+  --boton-color-texto-primaria: var(--mlt-sys-color-blanco-9);
+
+  --boton-color-normal-hover: var(--mlt-sys-color-principal-4);
+  --boton-color-alternativa-hover: var(--mlt-sys-color-alternativo-4);
+  --boton-color-peligrosa-hover: var(--mlt-sys-color-peligroso-4);
+
+  --boton-font-family: var(--mlt-sys-font-default);
+  --boton-font-size: var(--mlt-sys-font-size-4);
+  --boton-padding: var(--mlt-sys-padding-3);
+  --boton-border-width: var(--mlt-sys-width-1);
+  --boton-border-radius: var(--mlt-sys-border-radius-4);
+
+  /* Estado privado: por defecto, normal y primaria */
+  --boton-privateState-color: var(--boton-color-normal);
+  --boton-privateState-color-hover: var(--boton-color-normal-hover);
+  --boton-privateState-background-color: var(--boton-privateState-color);
+  --boton-privateState-border-color: var(--boton-privateState-color);
+  --boton-privateState-text-color: var(--boton-color-texto-primaria);
+
+  /* Propiedades CSS: solo usan el estado y los tokens */
+  font-family: var(--boton-font-family);
+  font-size: var(--boton-font-size);
+  padding: var(--boton-padding);
+
+  border-radius: var(--boton-border-radius);
+  border-width: var(--boton-border-width);
+  border-style: solid;
+
+  display: inline-block;
+  cursor: pointer;
+  text-decoration: none;
+
+  border-color: var(--boton-privateState-border-color);
+  background-color: var(--boton-privateState-background-color);
+  color: var(--boton-privateState-text-color);
+}
+
+// La función elige qué token de color se usa, y deja preparado también el de hover
+:host(.c-boton--funcion-alternativa) {
+  --boton-privateState-color: var(--boton-color-alternativa);
+  --boton-privateState-color-hover: var(--boton-color-alternativa-hover);
+}
+
+:host(.c-boton--funcion-peligrosa) {
+  --boton-privateState-color: var(--boton-color-peligrosa);
+  --boton-privateState-color-hover: var(--boton-color-peligrosa-hover);
+}
+
+// La importancia decide dónde va el color: fondo, borde o texto
+:host(.c-boton--importancia-secundaria) {
+  --boton-privateState-background-color: transparent;
+  --boton-privateState-border-color: var(--boton-privateState-color);
+  --boton-privateState-text-color: var(--boton-privateState-color);
+}
+
+:host(.c-boton--importancia-terciaria) {
+  --boton-privateState-background-color: transparent;
+  --boton-privateState-border-color: transparent;
+  --boton-privateState-text-color: var(--boton-privateState-color);
+}
+
+// Al pasar el ratón, el color de hover de su función
+:host(:hover) {
+  --boton-privateState-color: var(--boton-privateState-color-hover);
+}

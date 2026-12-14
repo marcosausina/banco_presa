@@ -1,0 +1,46 @@
+:host {
+  display: block;
+}
+
+.tabla {
+  padding: 0;
+  overflow: hidden;
+}
+
+.tabla__contenido {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+}
+
+.tabla__cabecera--destacada {
+  font-weight: 500;
+}
+
+.tabla__cabecera--secundaria {
+  color: var(--mlt-sys-color-gris-5);
+}
+
+.tabla__celda--destacada {
+  font-weight: 500;
+}
+
+.tabla__celda--secundaria {
+  color: var(--mlt-sys-color-gris-5);
+}
+
+.tabla__fila--pulsable {
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--mlt-sys-color-principal-9);
+  }
+}
+
+.tabla__vacia {
+  margin: 0;
+  padding: var(--mlt-sys-padding-4);
+  color: var(--mlt-sys-color-gris-5);
+}

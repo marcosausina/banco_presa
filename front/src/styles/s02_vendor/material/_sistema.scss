@@ -1,0 +1,47 @@
+// El mapa que viste Angular Material: cada System Token --mat-sys-* pasa a apuntar a
+// nuestros tokens --mlt-sys-*. Lo aplica styles.scss con mat.theme-overrides. La
+// tipografía se fija en el mat.theme de styles.scss con la familia de _variables.scss.
+$sistema-material: (
+  // Color
+  'primary': var(--mlt-sys-color-principal-5),
+  'on-primary': var(--mlt-sys-color-blanco-9),
+  'primary-container': var(--mlt-sys-color-principal-8),
+  'on-primary-container': var(--mlt-sys-color-principal-1),
+  'secondary': var(--mlt-sys-color-alternativo-5),
+  'on-secondary': var(--mlt-sys-color-blanco-9),
+  'secondary-container': var(--mlt-sys-color-alternativo-8),
+  'on-secondary-container': var(--mlt-sys-color-alternativo-1),
+  'tertiary': var(--mlt-sys-color-principal-3),
+  'on-tertiary': var(--mlt-sys-color-blanco-9),
+  'tertiary-container': var(--mlt-sys-color-principal-8),
+  'on-tertiary-container': var(--mlt-sys-color-principal-1),
+  'error': var(--mlt-sys-color-peligroso-5),
+  'on-error': var(--mlt-sys-color-blanco-9),
+  'error-container': var(--mlt-sys-color-peligroso-8),
+  'on-error-container': var(--mlt-sys-color-peligroso-1),
+  'surface': var(--mlt-sys-color-blanco-9),
+  'surface-dim': var(--mlt-sys-color-blanco-6),
+  'surface-bright': var(--mlt-sys-color-blanco-9),
+  'surface-container-lowest': var(--mlt-sys-color-blanco-9),
+  'surface-container-low': var(--mlt-sys-color-blanco-8),
+  'surface-container': var(--mlt-sys-color-blanco-7),
+  'surface-container-high': var(--mlt-sys-color-blanco-6),
+  'surface-container-highest': var(--mlt-sys-color-blanco-5),
+  'on-surface': var(--mlt-sys-color-gris-1),
+  'on-surface-variant': var(--mlt-sys-color-gris-5),
+  'outline': var(--mlt-sys-color-gris-5),
+  'outline-variant': var(--mlt-sys-color-gris-8),
+  'inverse-surface': var(--mlt-sys-color-gris-1),
+  'inverse-on-surface': var(--mlt-sys-color-blanco-8),
+  'inverse-primary': var(--mlt-sys-color-principal-6),
+  'scrim': var(--mlt-sys-color-gris-1),
+  'shadow': var(--mlt-sys-color-gris-1),
+
+  // Esquinas
+  'corner-extra-small': var(--mlt-sys-border-radius-1),
+  'corner-small': var(--mlt-sys-border-radius-2),
+  'corner-medium': var(--mlt-sys-border-radius-3),
+  'corner-large': var(--mlt-sys-border-radius-4),
+  'corner-extra-large': var(--mlt-sys-border-radius-4),
+  'corner-full': 100px,
+);

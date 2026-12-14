@@ -1,0 +1,100 @@
+// Los globales de espaciado: márgenes y paddings, con sus versiones responsivas
+// (las sufijadas van siempre después de las base).
+@use 'sass:list';
+
+@use '../s01_utilities' as u;
+
+// Márgenes
+@for $i from 0 through list.length(u.$margins) - 1 {
+  .g--margin-#{$i} {
+    margin: var(--mlt-sys-margin-#{$i}) !important;
+  }
+
+  .g--margin-horizontal-#{$i} {
+    margin-left: var(--mlt-sys-margin-#{$i}) !important;
+    margin-right: var(--mlt-sys-margin-#{$i}) !important;
+  }
+
+  .g--margin-vertical-#{$i} {
+    margin-top: var(--mlt-sys-margin-#{$i}) !important;
+    margin-bottom: var(--mlt-sys-margin-#{$i}) !important;
+  }
+
+  @each $lado in (top, bottom, left, right) {
+    .g--margin-#{$lado}-#{$i} {
+      margin-#{$lado}: var(--mlt-sys-margin-#{$i}) !important;
+    }
+  }
+}
+
+// Paddings
+@for $i from 0 through list.length(u.$paddings) - 1 {
+  .g--padding-#{$i} {
+    padding: var(--mlt-sys-padding-#{$i}) !important;
+  }
+
+  .g--padding-horizontal-#{$i} {
+    padding-left: var(--mlt-sys-padding-#{$i}) !important;
+    padding-right: var(--mlt-sys-padding-#{$i}) !important;
+  }
+
+  .g--padding-vertical-#{$i} {
+    padding-top: var(--mlt-sys-padding-#{$i}) !important;
+    padding-bottom: var(--mlt-sys-padding-#{$i}) !important;
+  }
+
+  @each $lado in (top, bottom, left, right) {
+    .g--padding-#{$lado}-#{$i} {
+      padding-#{$lado}: var(--mlt-sys-padding-#{$i}) !important;
+    }
+  }
+}
+
+// Versiones responsivas, después de las base
+@each $nombre, $ancho in u.$breakpoints {
+  @media (min-width: $ancho) {
+    @for $i from 0 through list.length(u.$margins) - 1 {
+      .g--margin-#{$i}\@#{$nombre} {
+        margin: var(--mlt-sys-margin-#{$i}) !important;
+      }
+
+      .g--margin-horizontal-#{$i}\@#{$nombre} {
+        margin-left: var(--mlt-sys-margin-#{$i}) !important;
+        margin-right: var(--mlt-sys-margin-#{$i}) !important;
+      }
+
+      .g--margin-vertical-#{$i}\@#{$nombre} {
+        margin-top: var(--mlt-sys-margin-#{$i}) !important;
+        margin-bottom: var(--mlt-sys-margin-#{$i}) !important;
+      }
+
+      @each $lado in (top, bottom, left, right) {
+        .g--margin-#{$lado}-#{$i}\@#{$nombre} {
+          margin-#{$lado}: var(--mlt-sys-margin-#{$i}) !important;
+        }
+      }
+    }
+
+    @for $i from 0 through list.length(u.$paddings) - 1 {
+      .g--padding-#{$i}\@#{$nombre} {
+        padding: var(--mlt-sys-padding-#{$i}) !important;
+      }
+
+      .g--padding-horizontal-#{$i}\@#{$nombre} {
+        padding-left: var(--mlt-sys-padding-#{$i}) !important;
+        padding-right: var(--mlt-sys-padding-#{$i}) !important;
+      }
+
+      .g--padding-vertical-#{$i}\@#{$nombre} {
+        padding-top: var(--mlt-sys-padding-#{$i}) !important;
+        padding-bottom: var(--mlt-sys-padding-#{$i}) !important;
+      }
+
+      @each $lado in (top, bottom, left, right) {
+        .g--padding-#{$lado}-#{$i}\@#{$nombre} {
+          padding-#{$lado}: var(--mlt-sys-padding-#{$i}) !important;
+        }
+      }
+    }
+  }
+}

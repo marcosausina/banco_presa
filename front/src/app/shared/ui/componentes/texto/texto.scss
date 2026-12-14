@@ -1,0 +1,9 @@
+.texto {
+  margin: 0;
+  color: var(--mlt-sys-color-gris-1);
+  font-size: var(--mlt-sys-font-size-4);
+
+  &--secundario {
+    color: var(--mlt-sys-color-gris-5);
+  }
+}

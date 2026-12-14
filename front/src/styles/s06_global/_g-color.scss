@@ -1,0 +1,77 @@
+// Los globales de color: color de texto, de fondo y de borde, para todas las gamas y
+// para los semánticos, con sus versiones responsivas.
+@use 'sass:list';
+@use 'sass:map';
+
+@use '../s01_utilities' as u;
+
+// Todas las gamas, del tono más oscuro al más claro
+@each $nombre, $tonos in u.$colores {
+  @for $i from 1 through list.length($tonos) {
+    .g--color-#{$nombre}-#{$i} {
+      color: var(--mlt-sys-color-#{$nombre}-#{$i}) !important;
+    }
+
+    .g--background-color-#{$nombre}-#{$i} {
+      background-color: var(--mlt-sys-color-#{$nombre}-#{$i}) !important;
+    }
+
+    .g--border-color-#{$nombre}-#{$i} {
+      border-color: var(--mlt-sys-color-#{$nombre}-#{$i}) !important;
+    }
+  }
+}
+
+// Los semánticos, con el nombre de para qué se usan
+@each $nombre, $gama in u.$colores-semanticos {
+  @for $i from 1 through list.length(map.get(u.$colores, $gama)) {
+    .g--color-#{$nombre}-#{$i} {
+      color: var(--mlt-sys-color-#{$nombre}-#{$i}) !important;
+    }
+
+    .g--background-color-#{$nombre}-#{$i} {
+      background-color: var(--mlt-sys-color-#{$nombre}-#{$i}) !important;
+    }
+
+    .g--border-color-#{$nombre}-#{$i} {
+      border-color: var(--mlt-sys-color-#{$nombre}-#{$i}) !important;
+    }
+  }
+}
+
+// Versiones responsivas, después de las base
+@each $sufijo, $ancho in u.$breakpoints {
+  @media (min-width: $ancho) {
+    @each $nombre, $tonos in u.$colores {
+      @for $i from 1 through list.length($tonos) {
+        .g--color-#{$nombre}-#{$i}\@#{$sufijo} {
+          color: var(--mlt-sys-color-#{$nombre}-#{$i}) !important;
+        }
+
+        .g--background-color-#{$nombre}-#{$i}\@#{$sufijo} {
+          background-color: var(--mlt-sys-color-#{$nombre}-#{$i}) !important;
+        }
+
+        .g--border-color-#{$nombre}-#{$i}\@#{$sufijo} {
+          border-color: var(--mlt-sys-color-#{$nombre}-#{$i}) !important;
+        }
+      }
+    }
+
+    @each $nombre, $gama in u.$colores-semanticos {
+      @for $i from 1 through list.length(map.get(u.$colores, $gama)) {
+        .g--color-#{$nombre}-#{$i}\@#{$sufijo} {
+          color: var(--mlt-sys-color-#{$nombre}-#{$i}) !important;
+        }
+
+        .g--background-color-#{$nombre}-#{$i}\@#{$sufijo} {
+          background-color: var(--mlt-sys-color-#{$nombre}-#{$i}) !important;
+        }
+
+        .g--border-color-#{$nombre}-#{$i}\@#{$sufijo} {
+          border-color: var(--mlt-sys-color-#{$nombre}-#{$i}) !important;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+// Los globales de caja: anchos y redondeo de esquinas, con sus versiones responsivas.
+@use 'sass:list';
+
+@use '../s01_utilities' as u;
+
+// Anchos
+@for $i from 0 through list.length(u.$widths) - 1 {
+  .g--width-#{$i} {
+    width: var(--mlt-sys-width-#{$i}) !important;
+  }
+
+  .g--max-width-#{$i} {
+    max-width: var(--mlt-sys-width-#{$i}) !important;
+  }
+
+  .g--min-width-#{$i} {
+    min-width: var(--mlt-sys-width-#{$i}) !important;
+  }
+}
+
+// Redondeo de esquinas
+@for $i from 1 through list.length(u.$border-radius) {
+  .g--border-radius-#{$i} {
+    border-radius: var(--mlt-sys-border-radius-#{$i}) !important;
+  }
+}
+
+// Versiones responsivas, después de las base
+@each $nombre, $ancho in u.$breakpoints {
+  @media (min-width: $ancho) {
+    @for $i from 0 through list.length(u.$widths) - 1 {
+      .g--width-#{$i}\@#{$nombre} {
+        width: var(--mlt-sys-width-#{$i}) !important;
+      }
+
+      .g--max-width-#{$i}\@#{$nombre} {
+        max-width: var(--mlt-sys-width-#{$i}) !important;
+      }
+
+      .g--min-width-#{$i}\@#{$nombre} {
+        min-width: var(--mlt-sys-width-#{$i}) !important;
+      }
+    }
+
+    @for $i from 1 through list.length(u.$border-radius) {
+      .g--border-radius-#{$i}\@#{$nombre} {
+        border-radius: var(--mlt-sys-border-radius-#{$i}) !important;
+      }
+    }
+  }
+}

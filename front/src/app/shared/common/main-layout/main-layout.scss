@@ -1,0 +1,17 @@
+.marco {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.marco__menu {
+  width: 260px;
+}
+
+.marco__cuerpo {
+  display: flex;
+  flex-direction: column;
+}
+
+.marco__contenido {
+  flex: 1;
+}

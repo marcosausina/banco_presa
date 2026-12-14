@@ -1,0 +1,18 @@
+@if (mensajes(); as lista) {
+  @if (lista.length > 0) {
+    <div
+      class="mensajes"
+      [class.mensajes--error]="severidad() === 'error'"
+      [class.mensajes--aviso]="severidad() === 'aviso'"
+      [class.mensajes--info]="severidad() === 'info'"
+      role="alert"
+    >
+      <mat-icon class="mensajes__icono">{{ icono() }}</mat-icon>
+      <ul class="mensajes__lista">
+        @for (mensaje of lista; track mensaje) {
+          <li>{{ mensaje }}</li>
+        }
+      </ul>
+    </div>
+  }
+}

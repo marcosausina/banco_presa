@@ -1,0 +1,7 @@
+@if (cargando()) {
+  <mat-progress-bar mode="indeterminate" />
+} @else if (error(); as mensajes) {
+  <mlt-mensajes [mensajes]="mensajes" />
+} @else {
+  <ng-content />
+}

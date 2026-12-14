@@ -1,0 +1,12 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.table-overrides(
+    (
+      background-color: var(--mlt-sys-color-blanco-9),
+      header-headline-color: var(--mlt-sys-color-gris-5),
+      row-item-label-text-color: var(--mlt-sys-color-gris-1),
+      row-item-outline-color: var(--mlt-sys-color-gris-8),
+    )
+  );
+}

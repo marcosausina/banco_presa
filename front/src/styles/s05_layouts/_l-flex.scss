@@ -1,0 +1,50 @@
+// El bloque l-flex: un contenedor flex, con el padre y sus áreas (bloques de layout,
+// en s05_layouts: solo posicionan, el aspecto lo ponen los tokens y las globales).
+.l-flex {
+  display: flex;
+
+  &--direction-row {
+    flex-direction: row;
+  }
+
+  &--direction-column {
+    flex-direction: column;
+  }
+
+  &--justify-content-flex-start {
+    justify-content: flex-start;
+  }
+
+  &--justify-content-flex-end {
+    justify-content: flex-end;
+  }
+
+  &--justify-content-center {
+    justify-content: center;
+  }
+
+  &--justify-content-space-between {
+    justify-content: space-between;
+  }
+
+  &--align-items-center {
+    align-items: center;
+  }
+
+  &--align-items-flex-end {
+    align-items: flex-end;
+  }
+
+  // El hueco entre áreas, con los mismos valores que los márgenes
+  @for $i from 0 through 10 {
+    &--gap-#{$i} {
+      gap: var(--mlt-sys-margin-#{$i});
+    }
+  }
+
+  &__area {
+    &--grow2 {
+      flex-grow: 2;
+    }
+  }
+}

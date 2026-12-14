@@ -1,0 +1,15 @@
+.campo-lectura {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mlt-sys-margin-1);
+
+  &__etiqueta {
+    color: var(--mlt-sys-color-gris-5);
+    font-size: var(--mlt-sys-font-size-3);
+  }
+
+  &__valor {
+    color: var(--mlt-sys-color-gris-1);
+    font-size: var(--mlt-sys-font-size-5);
+  }
+}

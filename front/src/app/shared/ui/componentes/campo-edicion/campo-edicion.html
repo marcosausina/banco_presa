@@ -1,0 +1,21 @@
+<mat-form-field>
+  <mat-label>{{ etiqueta() }}</mat-label>
+  <input
+    matInput
+    [type]="tipoHtml()"
+    [disabled]="deshabilitado()"
+    [value]="valor()"
+    (input)="cambiar($event)"
+  />
+  @if (tipo() === 'contrasena') {
+    <button
+      matIconButton
+      matSuffix
+      type="button"
+      (click)="ver.set(!ver())"
+      [attr.aria-label]="ver() ? 'Ocultar la contraseña' : 'Ver la contraseña'"
+    >
+      <mat-icon>{{ ver() ? 'visibility_off' : 'visibility' }}</mat-icon>
+    </button>
+  }
+</mat-form-field>
