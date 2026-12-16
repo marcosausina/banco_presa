@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: banco-presa
+  datasource:
+    # En compose lo dan las variables de entorno del servicio app;
+    # los valores por defecto sirven para una MariaDB local de desarrollo.
+    url: jdbc:mariadb://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:banco}
+    username: ${DB_USER:banco}
+    password: ${DB_PASSWORD:banco}
+    driver-class-name: org.mariadb.jdbc.Driver
+  jpa:
+    # El esquema lo crea y evoluciona Flyway; Hibernate solo valida.
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    locations: classpath:db/migration
+
+server:
+  port: 8080

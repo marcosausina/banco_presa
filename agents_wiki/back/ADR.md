@@ -68,6 +68,25 @@ Se mantienen **dos flujos de entrada separados**:
 - Cuando varios flujos necesitan la misma operación, esa **operación baja al servicio**, que es quien la comparte con todos los flujos de entrada.
 - El servicio queda con las **invariantes que valen siempre**, sin depender de un contexto de usuario.
 
+## ADR-04 · Los paquetes y clases del back se nombran en español
+
+### Contexto
+
+El kit del profesor ejemplifica el monolito modular con una tienda en inglés (`catalog`, `orders`, `CatalogService`...), pero el dominio del proyecto y su modelo de datos están en español (ver [Datos](datos.md): `Cuenta`, `Movimiento`, `TipoCliente`...). Al montar el esqueleto del back (issue #3) hay que elegir el idioma de los paquetes y clases.
+
+### Decisión
+
+Los módulos y sus clases se nombran **en español, sin tildes ni ñ**: el paquete base es `com.bancopresa` y el primer módulo, `cuentas` (con `CuentasModule`, `CuentasModuleImpl`, `CuentaService`...). Los nombres siguen al glosario del dominio.
+
+### Alternativas descartadas
+
+- **Inglés como los ejemplos del kit** (`accounts`, `AccountService`): obligaría a traducir en cada clase entre el idioma del dominio (español, que es también el de la wiki y de los issues) y el del código, con dos nombres para cada concepto.
+
+### Consecuencias
+
+- El código habla el idioma del dominio: cada concepto se llama igual en [Datos](datos.md), en el glosario y en el código.
+- Los identificadores Java van sin tildes ni ñ (`contrasena`, no `contraseña`), como ya hace datos.md.
+
 ---
 
 Fuentes:
